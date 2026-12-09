@@ -1,6 +1,6 @@
-# skill-rag-planner
+# rag-robot-task-planner
 
-[![ci](https://github.com/sree2334/skill-rag-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/sree2334/skill-rag-planner/actions/workflows/ci.yml)
+[![ci](https://github.com/sree2334/rag-robot-task-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/sree2334/rag-robot-task-planner/actions/workflows/ci.yml)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![license](https://img.shields.io/badge/license-Apache--2.0-green)
 
