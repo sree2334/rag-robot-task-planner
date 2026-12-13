@@ -89,11 +89,42 @@ What this shows:
 4. **A larger library barely hurts retrieval.** Going from 32 to 120 skills drops complete@5 by about 5 points
    with expansion, while the full-library prompt grows threefold.
 
-### With a real LLM
 
-`skillrag plan-eval --llm ollama:qwen2.5:7b-instruct` runs the end-to-end comparison: whole library vs.
-retrieved context, success, first-try success, repair rounds and prompt size. Those numbers are not in this README
-yet. They will be added once measured, with the model and hardware stated.
+
+### With a real LLM: Qwen2.5-7B-Instruct
+
+Run locally with Ollama (`qwen2.5:7b-instruct`, Q4, RTX 4070) on all 112 held-out tasks of the 32-skill
+library, with constrained JSON output and up to 2 repair rounds:
+
+```
+skillrag plan-eval --llm ollama:qwen2.5:7b-instruct --configs full,gold,bm25+expand@5,bm25+expand@8
+```
+
+| context given to the planner | success (95% CI) | first try | repairs | plan length / optimal | prompt chars | oracle ceiling |
+|---|---|---|---|---|---|---|
+| whole library (32 skills) | 0.705 (0.62-0.79) | 0.250 | 1.04 | 1.28 | 6,845 | 1.00 |
+| gold skills only | 0.696 (0.61-0.78) | 0.518 | 0.70 | 1.00 | 1,560 | 1.00 |
+| BM25 top-5 + expansion | 0.420 (0.33-0.51) | 0.357 | 1.12 | 1.01 | 2,102 | 0.68 |
+| BM25 top-8 + expansion | 0.500 (0.40-0.59) | 0.384 | 0.96 | 1.02 | 2,675 | 0.83 |
+
+*Oracle ceiling* is the success of the BFS planner given the same context (table above), i.e. the share of tasks
+the context makes solvable at all.
+
+What this shows:
+
+1. **Retrieval recall is the bottleneck.** With retrieved context the 7B model loses 20 to 28 points of success
+   compared with the whole library. That gap tracks the oracle ceiling: at k=5 only 68% of tasks get a complete
+   skill set, and no model can plan with a skill it never sees. Raising k from 5 to 8 recovers 8 points.
+2. **A small, correct context helps the model reason.** Gold context matches whole-library success (0.70 vs. 0.71,
+   inside each other's CI) with a 4.4x smaller prompt, but doubles first-try success (0.52 vs. 0.25) and gives
+   optimal-length plans. With the whole library the model needs more repairs and its plans are 28% longer than
+   necessary, because it reaches for extra or near-duplicate skills.
+3. **The model, not just retrieval, also limits success.** Even with gold skills, 30% of tasks fail after two
+   repairs. Within the solvable tasks, retrieved context reaches about 62% (k=5) and 60% (k=8) of the oracle
+   ceiling, close to the 70% the model reaches with full context.
+
+Next steps follow directly: better retrieval completeness (goal-aware expansion, a semantic embedder) to close
+the 20-28 point gap, and a larger or better-prompted model to lift the 0.70 ceiling.
 
 ## Quick start
 

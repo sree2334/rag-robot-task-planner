@@ -1,0 +1,114 @@
+{
+  "full": {
+    "success": 0.7053571428571429,
+    "success_ci": [
+      0.625,
+      0.7857142857142857
+    ],
+    "first_try": 0.25,
+    "mean_repairs": 1.0446428571428572,
+    "plan_len_ratio": 1.2839662447257385,
+    "prompt_chars": 6844.785714285715,
+    "seconds": 0.09050248036510311,
+    "by_family": {
+      "bin": 1.0,
+      "button": 1.0,
+      "clean": 0.625,
+      "drawer_store": 0.125,
+      "fetch_drawer": 1.0,
+      "from_human": 1.0,
+      "inspect": 1.0,
+      "peg": 1.0,
+      "pour": 0.75,
+      "scan_box": 0.5,
+      "serve": 0.375,
+      "stack": 0.375,
+      "swap_peg": 1.0,
+      "tower": 0.125
+    }
+  },
+  "gold": {
+    "success": 0.6964285714285714,
+    "success_ci": [
+      0.6071428571428571,
+      0.7767857142857143
+    ],
+    "first_try": 0.5178571428571429,
+    "mean_repairs": 0.6964285714285714,
+    "plan_len_ratio": 1.0,
+    "prompt_chars": 1559.9017857142858,
+    "seconds": 2.1868940535766472,
+    "by_family": {
+      "bin": 0.5,
+      "button": 1.0,
+      "clean": 1.0,
+      "drawer_store": 0.75,
+      "fetch_drawer": 1.0,
+      "from_human": 1.0,
+      "inspect": 1.0,
+      "peg": 1.0,
+      "pour": 0.75,
+      "scan_box": 0.625,
+      "serve": 0.5,
+      "stack": 0.625,
+      "swap_peg": 0.0,
+      "tower": 0.0
+    }
+  },
+  "bm25+expand@5": {
+    "success": 0.41964285714285715,
+    "success_ci": [
+      0.33035714285714285,
+      0.5089285714285714
+    ],
+    "first_try": 0.35714285714285715,
+    "mean_repairs": 1.125,
+    "plan_len_ratio": 1.0070921985815604,
+    "prompt_chars": 2102.3125,
+    "seconds": 8.497012545535524,
+    "by_family": {
+      "bin": 0.375,
+      "button": 1.0,
+      "clean": 0.875,
+      "drawer_store": 0.0,
+      "fetch_drawer": 0.25,
+      "from_human": 0.75,
+      "inspect": 1.0,
+      "peg": 1.0,
+      "pour": 0.125,
+      "scan_box": 0.25,
+      "serve": 0.0,
+      "stack": 0.25,
+      "swap_peg": 0.0,
+      "tower": 0.0
+    }
+  },
+  "bm25+expand@8": {
+    "success": 0.5,
+    "success_ci": [
+      0.4017857142857143,
+      0.5892857142857143
+    ],
+    "first_try": 0.38392857142857145,
+    "mean_repairs": 0.9553571428571429,
+    "plan_len_ratio": 1.0178571428571428,
+    "prompt_chars": 2674.75,
+    "seconds": 7.63369959909843,
+    "by_family": {
+      "bin": 0.75,
+      "button": 1.0,
+      "clean": 0.75,
+      "drawer_store": 0.125,
+      "fetch_drawer": 0.25,
+      "from_human": 1.0,
+      "inspect": 1.0,
+      "peg": 1.0,
+      "pour": 0.125,
+      "scan_box": 0.625,
+      "serve": 0.0,
+      "stack": 0.375,
+      "swap_peg": 0.0,
+      "tower": 0.0
+    }
+  }
+}
