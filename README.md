@@ -42,7 +42,7 @@ flowchart LR
 | Retrieval | BM25 written from scratch, dense retrieval (fastembed `bge-small`, Ollama embeddings, or a hashing stand-in), Reciprocal Rank Fusion, optional cross-encoder reranking | `retrieval/base.py` |
 | Dependency expansion | If a retrieved skill needs a fact that is neither true now nor produced by another retrieved skill, add the library skill that best closes the gap (delete-relaxed reachability, the idea behind the FF planning heuristic) | `retrieval/augment.py` |
 | Planner | Prompt with skill cards + scene facts, JSON-schema constrained output, validation in the world model, up to 2 repair rounds with the exact error | `planner/planner.py` |
-| LLM backends | Ollama (local open models), any OpenAI-compatible server (vLLM, llama.cpp), Claude via the Anthropic SDK, and a BFS oracle, plus an on-disk response cache | `planner/llm.py` |
+| LLM backends | Ollama (local open models), any OpenAI-compatible server (vLLM, llama.cpp), and a BFS oracle, plus an on-disk response cache | `planner/llm.py` |
 | Evaluation | 112 held-out tasks from 14 task families; ground truth from a BFS planner; recall@k, complete@k, MRR, nDCG, end-to-end success with bootstrap 95% CIs | `eval/` |
 | Simulation | MuJoCo Menagerie UR5e with a parallel gripper; damped-least-squares IK; animated drawer, box lid, pouring, wiping, peg insertion, hand-over | `sim/` |
 

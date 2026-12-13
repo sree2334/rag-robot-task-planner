@@ -60,7 +60,7 @@ problem), which keeps it cheap. That is the same simplification the FF planner u
 
 ## 5. Planner design decisions
 
-* **Constrained decoding** (Ollama `format`, OpenAI `json_schema`, Claude structured outputs) removes
+* **Constrained decoding** (Ollama `format`, OpenAI-compatible `json_schema`) removes
   parsing failures, so failures are about reasoning, not syntax.
 * **Validation before execution**: a wrong plan is caught by the world model, never by the robot.
 * **Repair loop**: the exact error ("step 2 place_in_drawer: unmet precondition open(drawer)") goes back to

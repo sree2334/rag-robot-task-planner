@@ -2,7 +2,6 @@
 
 * ``OllamaLLM``: local open models (Qwen 2.5, Llama 3.x ...), JSON-schema constrained decoding.
 * ``OpenAICompatLLM``: any OpenAI-compatible server (vLLM, llama.cpp server, LM Studio).
-* ``ClaudeLLM``: Anthropic API through the official SDK, with structured outputs.
 * ``OracleLLM``: plans with BFS over exactly the skills shown in the prompt. It
   isolates retrieval quality from LLM quality (the best any LLM could do with
   that context) and lets the whole pipeline run in CI without a model.
@@ -71,31 +70,6 @@ class OpenAICompatLLM:
         return r.json()["choices"][0]["message"]["content"]
 
 
-class ClaudeLLM:
-    """Claude via the ``anthropic`` SDK (``pip install anthropic``; reads ANTHROPIC_API_KEY)."""
-
-    def __init__(self, model: str = "claude-opus-5-5", effort: str = "low"):
-        import anthropic
-
-        self.name = f"claude:{model}"
-        self.model, self.effort = model, effort
-        self.client = anthropic.Anthropic()
-
-    def complete(self, system: str, messages: list[Message], schema: dict) -> str:
-        resp = self.client.beta.messages.create(
-            model=self.model,
-            max_tokens=16000,
-            system=system,
-            messages=messages,
-            output_config={"effort": self.effort, "format": {"type": "json_schema", "schema": schema}},
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
-        )
-        if resp.stop_reason == "refusal":
-            raise RuntimeError("model declined the request")
-        return next(b.text for b in resp.content if b.type == "text")
-
-
 class OracleLLM:
     """Returns the shortest valid plan that uses only the skills listed in the prompt.
 
@@ -139,14 +113,12 @@ class CachedLLM:
 
 
 def make_llm(spec: str) -> LLM:
-    """``ollama:qwen2.5:7b-instruct`` | ``openai:<model>`` | ``claude:<model>`` | ``oracle``."""
+    """``ollama:qwen2.5:7b-instruct`` | ``openai:<model>`` | ``oracle``."""
     kind, _, model = spec.partition(":")
     if kind == "ollama":
         return OllamaLLM(model or "qwen2.5:7b-instruct")
     if kind == "openai":
         return OpenAICompatLLM(model)
-    if kind == "claude":
-        return ClaudeLLM(model or "claude-opus-5-5")
     if kind == "oracle":
         return OracleLLM()
     raise ValueError(f"unknown LLM spec '{spec}'")
